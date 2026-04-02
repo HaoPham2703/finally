@@ -1,0 +1,30 @@
+services:
+  finally:
+    build: ..
+    ports:
+      - "8000:8000"
+    environment:
+      - LLM_MOCK=true
+      - OPENROUTER_API_KEY=dummy-for-tests
+    volumes:
+      - finally-test-db:/app/db
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/api/health"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  playwright:
+    image: mcr.microsoft.com/playwright:latest
+    depends_on:
+      finally:
+        condition: service_healthy
+    volumes:
+      - .:/tests
+    working_dir: /tests
+    command: npx playwright test --reporter=line
+    environment:
+      - API_BASE=http://finally:8000
+
+volumes:
+  finally-test-db:

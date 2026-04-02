@@ -5,6 +5,7 @@ FastAPI backend for the FinAlly AI Trading Workstation.
 ## Structure
 
 - `app/` - Application code
+  - `main.py` - FastAPI app entrypoint and API routes
   - `market/` - Market data subsystem
     - `models.py` - PriceUpdate dataclass
     - `cache.py` - Thread-safe price cache
@@ -14,42 +15,35 @@ FastAPI backend for the FinAlly AI Trading Workstation.
     - `factory.py` - Data source factory
     - `stream.py` - SSE streaming endpoint
     - `seed_prices.py` - Default ticker prices and parameters
-
 - `tests/` - Unit and integration tests
-  - `market/` - Market data tests
 
-## Running Tests
+## Run API Locally
 
 ```bash
-# Install dependencies
-uv sync --dev
-
-# Run all tests
-uv run pytest
-
-# Run with coverage
-uv run pytest --cov=app --cov-report=html
-
-# Run specific test file
-uv run pytest tests/market/test_simulator.py
-
-# Run with verbose output
-uv run pytest -v
+cd backend
+py -m uv sync --dev
+py -m uv run uvicorn app.main:app --reload --port 8000
 ```
 
-## Environment Variables
+Open:
+- Swagger UI: http://localhost:8000/docs
+- Healthcheck: http://localhost:8000/health
+- Latest prices: http://localhost:8000/api/prices/latest
+- SSE stream: http://localhost:8000/api/stream/prices
 
-- `MASSIVE_API_KEY` - Optional. If set, use real market data from Massive API. If not set, use the built-in simulator.
+## API Endpoints
 
-## Development
+- `GET /health`
+- `GET /api/watchlist`
+- `POST /api/watchlist/{ticker}`
+- `DELETE /api/watchlist/{ticker}`
+- `GET /api/prices/latest`
+- `GET /api/stream/prices` (SSE)
+
+## Tests
 
 ```bash
-# Install dependencies
-uv sync --dev
-
-# Run linter
-uv run ruff check .
-
-# Format code
-uv run ruff format .
+cd backend
+py -m uv sync --dev
+py -m uv run pytest -v
 ```

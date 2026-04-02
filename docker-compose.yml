@@ -1,0 +1,14 @@
+services:
+  finally:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - finally-db:/app/db
+    env_file:
+      - .env
+    restart: unless-stopped
+
+volumes:
+  finally-db:
+    driver: local

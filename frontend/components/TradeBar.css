@@ -1,0 +1,92 @@
+.trade-bar-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 10px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.trade-bar-fields {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.trade-ticker {
+  width: 100px;
+  background: #020617;
+  color: #e2e8f0;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 9px 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  font-size: 0.9rem;
+}
+
+.trade-qty {
+  width: 100px;
+  background: #020617;
+  color: #e2e8f0;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 9px 12px;
+  font-size: 0.9rem;
+}
+
+.trade-ticker:focus,
+.trade-qty:focus {
+  outline: none;
+  border-color: #209dd7;
+}
+
+.btn-buy,
+.btn-sell {
+  border: none;
+  border-radius: 10px;
+  padding: 9px 20px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: filter 0.15s, opacity 0.15s;
+}
+
+.btn-buy {
+  background: var(--green);
+  color: #052e16;
+}
+
+.btn-buy:hover:not(:disabled) {
+  filter: brightness(1.1);
+}
+
+.btn-sell {
+  background: var(--red);
+  color: #450a0a;
+}
+
+.btn-sell:hover:not(:disabled) {
+  filter: brightness(1.1);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.trade-feedback {
+  font-size: 0.8rem;
+  padding: 4px 4px;
+  border-radius: 6px;
+}
+
+.trade-feedback.success {
+  color: var(--green);
+}
+
+.trade-feedback.error {
+  color: var(--red);
+}

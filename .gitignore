@@ -134,6 +134,16 @@ celerybeat.pid
 # SageMath parsed files
 *.sage.py
 
+# Frontend build output (Next.js static export)
+frontend/out/
+frontend/.next/
+frontend/node_modules/
+
+# Database
+db/
+*.db
+*.db-journal
+
 # Environments
 .env
 .envrc
